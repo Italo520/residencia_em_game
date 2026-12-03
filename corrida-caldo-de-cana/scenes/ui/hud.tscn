@@ -1,0 +1,214 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="MarginContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 12
+
+[node name="HBox" type="HBoxContainer" parent="Root/TopBar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="LeftBox" type="VBoxContainer" parent="Root/TopBar/HBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="HealthLabel" type="Label" parent="Root/TopBar/HBox/LeftBox"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.75)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "Caldo de Cana"
+
+[node name="CupsContainer" type="HBoxContainer" parent="Root/TopBar/HBox/LeftBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Copo1" type="ColorRect" parent="Root/TopBar/HBox/LeftBox/CupsContainer"]
+custom_minimum_size = Vector2(26, 36)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.91, 0.23, 1)
+
+[node name="Copo2" type="ColorRect" parent="Root/TopBar/HBox/LeftBox/CupsContainer"]
+custom_minimum_size = Vector2(26, 36)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.91, 0.23, 1)
+
+[node name="Copo3" type="ColorRect" parent="Root/TopBar/HBox/LeftBox/CupsContainer"]
+custom_minimum_size = Vector2(26, 36)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.91, 0.23, 1)
+
+[node name="Copo4" type="ColorRect" parent="Root/TopBar/HBox/LeftBox/CupsContainer"]
+custom_minimum_size = Vector2(26, 36)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.91, 0.23, 1)
+
+[node name="Copo5" type="ColorRect" parent="Root/TopBar/HBox/LeftBox/CupsContainer"]
+custom_minimum_size = Vector2(26, 36)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.45, 0.91, 0.23, 1)
+
+[node name="PowerupBox" type="HBoxContainer" parent="Root/TopBar/HBox/LeftBox"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="PowerupLabel" type="Label" parent="Root/TopBar/HBox/LeftBox/PowerupBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.25, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 16
+text = "Bandeja Extra: 8.0s"
+
+[node name="PowerupBar" type="ProgressBar" parent="Root/TopBar/HBox/LeftBox/PowerupBox"]
+custom_minimum_size = Vector2(140, 16)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 8.0
+value = 8.0
+show_percentage = false
+
+[node name="LevelLabel" type="Label" parent="Root/TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.98, 0.95, 0.85, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 22
+text = "11h35 — A Rua da Vizinhança"
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="Root/TopBar/HBox"]
+custom_minimum_size = Vector2(180, 0)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_colors/font_color = Color(1, 0.88, 0.3, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 24
+text = "Pontos: 0"
+horizontal_alignment = 2
+
+[node name="BossContainer" type="VBoxContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -76.0
+offset_right = 280.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BossLabel" type="Label" parent="Root/BossContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.35, 0.35, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 20
+text = "CRÍTICO GASTRONÔMICO (15 / 15)"
+horizontal_alignment = 1
+
+[node name="BossBar" type="ProgressBar" parent="Root/BossContainer"]
+custom_minimum_size = Vector2(560, 24)
+layout_mode = 2
+mouse_filter = 2
+max_value = 15.0
+value = 15.0
+show_percentage = false
+
+[node name="PauseOverlay" type="ColorRect" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.65)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root/PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="Root/PauseOverlay/CenterContainer"]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="Root/PauseOverlay/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 36
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 36
+theme_override_constants/margin_bottom = 28
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/PauseOverlay/CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PauseTitle" type="Label" parent="Root/PauseOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "JOGO PAUSADO"
+horizontal_alignment = 1
+
+[node name="BtnContinuar" type="Button" parent="Root/PauseOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Continuar"
+
+[node name="BtnMenu" type="Button" parent="Root/PauseOverlay/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Menu Principal"

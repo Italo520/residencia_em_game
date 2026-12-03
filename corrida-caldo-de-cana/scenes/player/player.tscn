@@ -1,0 +1,89 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/player/pastel_projectile.tscn" id="2_projectile"]
+[ext_resource type="Script" path="res://scripts/player/contact_shadow.gd" id="3_shadow"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(32, 64)
+
+[sub_resource type="Gradient" id="Gradient_dust"]
+colors = PackedColorArray(0.92, 0.88, 0.78, 0.72, 0.92, 0.88, 0.78, 0)
+
+[node name="Player" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1_player")
+projectile_scene = ExtResource("2_projectile")
+
+[node name="ContactShadow" type="Node2D" parent="."]
+z_index = -1
+position = Vector2(0, 32)
+script = ExtResource("3_shadow")
+
+[node name="GroundRay" type="RayCast2D" parent="."]
+position = Vector2(0, 30)
+target_position = Vector2(0, 180)
+collision_mask = 1
+
+[node name="RunDustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, 31)
+emitting = false
+amount = 10
+lifetime = 0.35
+emission_shape = 3
+emission_rect_extents = Vector2(8, 2)
+direction = Vector2(-1, -0.6)
+spread = 35.0
+gravity = Vector2(0, 90)
+initial_velocity_min = 20.0
+initial_velocity_max = 45.0
+scale_amount_min = 2.5
+scale_amount_max = 5.0
+color_ramp = SubResource("Gradient_dust")
+
+[node name="BurstDustParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, 31)
+emitting = false
+amount = 10
+lifetime = 0.38
+one_shot = true
+explosiveness = 0.9
+emission_shape = 3
+emission_rect_extents = Vector2(12, 2)
+direction = Vector2(0, -1)
+spread = 75.0
+gravity = Vector2(0, 120)
+initial_velocity_min = 35.0
+initial_velocity_max = 75.0
+scale_amount_min = 3.0
+scale_amount_max = 6.0
+color_ramp = SubResource("Gradient_dust")
+
+[node name="Visuals" type="Node2D" parent="."]
+position = Vector2(0, 32)
+
+[node name="FallbackRect" type="ColorRect" parent="Visuals"]
+offset_left = -32.0
+offset_top = -64.0
+offset_right = 32.0
+offset_bottom = 0.0
+mouse_filter = 2
+color = Color(0.92, 0.25, 0.2, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals"]
+visible = false
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="SfxJump" type="AudioStreamPlayer" parent="."]
+
+[node name="SfxThrow" type="AudioStreamPlayer" parent="."]
+
+[node name="SfxDamage" type="AudioStreamPlayer" parent="."]
