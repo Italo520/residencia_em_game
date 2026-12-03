@@ -10,10 +10,17 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     unzip \
     && rm -rf /var/lib/apt/lists/*
 
-RUN curl -fsSL --retry 3 --retry-delay 2 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -o /tmp/godot.zip \
+RUN ARCH="$(uname -m)" \
+    && case "$ARCH" in \
+        x86_64|amd64) GODOT_ARCH="x86_64" ;; \
+        aarch64|arm64) GODOT_ARCH="arm64" ;; \
+        *) echo "Unsupported architecture: $ARCH" >&2; exit 1 ;; \
+    esac \
+    && curl -fsSL --retry 3 --retry-delay 2 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.${GODOT_ARCH}.zip" -o /tmp/godot.zip \
     && unzip -q /tmp/godot.zip -d /tmp/godot \
-    && mv "/tmp/godot/Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot \
+    && mv "/tmp/godot/Godot_v${GODOT_VERSION}_linux.${GODOT_ARCH}" /usr/local/bin/godot \
     && chmod +x /usr/local/bin/godot \
+    && godot --version \
     && rm -rf /tmp/godot /tmp/godot.zip
 
 RUN curl -fsSL --retry 3 --retry-delay 2 "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -o /tmp/templates.tpz \
